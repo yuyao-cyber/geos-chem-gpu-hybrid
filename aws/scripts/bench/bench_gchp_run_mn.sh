@@ -3,12 +3,13 @@
 # Run one GCHP benchmark case across several nodes. Slurm starts each rank inside the container
 # (srun --mpi=pmix); Open MPI uses TCP between nodes and shared memory within a node.
 # env: RDIR, MODE = stock | control | hybrid, PPN ranks per node (12), NX (4; NY = total/NX, multiple of 6),
+#      GPULIB_DIR (default /shared/gc/gpulib), EXE_OVERRIDE (executable), MODE cpu = GC_BATCH_CHEM=1
 #      NDEV GPUs per node (hybrid), FRAC GPU share (0.75), STACK (150000)
 #      COLL Open MPI coll components (default ^han,adapt: han/adapt deadlocked the first HISTORY write, Nov 2026;
 #           set COLL=default to run without it), HANG_S watchdog: stop the run if GC.log is silent this long (1800)
 # usage: sbatch -p cpubig -N 2 --export=ALL,RDIR=/shared/bench/gchp/control,MODE=control,PPN=12,NX=4 /shared/scripts/bench/bench_gchp_run_mn.sh
 set -x
-R=${RDIR:?set RDIR}; M=${MODE:?set MODE}; G=/shared/gc/gpulib; SIF=/shared/images/gcdeps-ucx.sif
+R=${RDIR:?set RDIR}; M=${MODE:?set MODE}; G=${GPULIB_DIR:-/shared/gc/gpulib}; SIF=/shared/images/gcdeps-ucx.sif
 NN=$SLURM_JOB_NUM_NODES; PPN=${PPN:-12}; NR=$((NN*PPN)); NX=${NX:-4}; NY=$((NR/NX))
 export OMPI_MCA_pml=ob1 OMPI_MCA_btl=self,sm,tcp OMPI_MCA_osc=sm,rdma OMPI_MCA_btl_tcp_if_exclude=lo,docker0
 [ "${COLL:-^han,adapt}" != default ] && export OMPI_MCA_coll=${COLL:-^han,adapt}
@@ -18,9 +19,11 @@ unset GC_BATCH_CHEM GC_GPU_NDEV GC_GPU_FRAC GC_GPU_FRAC_FIXED
 case $M in
   stock)   EXE=/shared/gc/runs/gchp_c24/gchp ;;
   control) EXE=/shared/gc/runs/gchp_c24/fma/gchp ;;
+  cpu)     EXE=/shared/gc/runs/gchp_c24/gchp; export GC_BATCH_CHEM=1 ;;
   hybrid)  EXE=/shared/gc/runs/gchp_c24/gchp; export GC_BATCH_CHEM=3 GC_GPU_NDEV=${NDEV:-1} GC_GPU_FRAC=${FRAC:-0.75} ;;
-  *) echo "MODE must be stock, control or hybrid"; exit 1 ;;
+  *) echo "MODE must be stock, control, cpu or hybrid"; exit 1 ;;
 esac
+EXE=${EXE_OVERRIDE:-$EXE}; echo "EXE=$EXE  GPU lib dir=$G"
 cd $R || exit 1
 sed -i "s/^NX: .*/NX: $NX/; s/^NY: .*/NY: $NY/" GCHP.rc
 echo "OMPI_MCA_coll=${OMPI_MCA_coll:-<default>}"

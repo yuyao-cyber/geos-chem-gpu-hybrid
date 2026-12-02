@@ -1,5 +1,5 @@
 diff --git a/GeosCore/fullchem_mod.F90 b/GeosCore/fullchem_mod.F90
-index d7eae795f..093342d23 100644
+index d7eae795f..23f34fb01 100644
 --- a/GeosCore/fullchem_mod.F90
 +++ b/GeosCore/fullchem_mod.F90
 @@ -88,6 +88,129 @@ MODULE FullChem_Mod
@@ -744,7 +744,7 @@ index d7eae795f..093342d23 100644
         ! Save cpu time spent for bulk of KPP-related routines for 
         ! History archival (hplin, 11/8/21)
         IF ( State_Diag%Archive_KppTime ) THEN
-@@ -1657,10 +2327,802 @@ CONTAINS
+@@ -1657,10 +2327,804 @@ CONTAINS
         cell_status(NCELL_local) = cell_status(NCELL_local) - 1
  #endif  ! MPI_LOAD_BALANCE
  
@@ -845,7 +845,8 @@ index d7eae795f..093342d23 100644
 +       ENDDO
 +       !$OMP END PARALLEL DO
 +
-+       IF ( Input_Opt%amIRoot ) THEN
++       ! Per-timestep diagnostic line (verbose runs only)
++       IF ( Input_Opt%amIRoot .and. Input_Opt%Verbose ) THEN
 +          WRITE( 6, '(a,i4,a,i7,a,i5,a,f8.3,a,f8.3,a,f8.3,a,f9.2,a,f9.2)' )  &
 +               'GC_GPU_CHEM: call', GpuNcalls, ' nCell=', nCell,             &
 +               ' nFail=', nFail, ' api_s=', gpuTa, ' kernel_s=', gpuTk,      &
@@ -1128,7 +1129,8 @@ index d7eae795f..093342d23 100644
 +       HybCellsCpu = HybCellsCpu + nCpu
 +       HybTcpu     = HybTcpu     + tCpuMax
 +       HybTsolve   = HybTsolve   + tRegion
-+       IF ( Input_Opt%amIRoot ) THEN
++       ! Per-timestep diagnostic lines (verbose runs only)
++       IF ( Input_Opt%amIRoot .and. Input_Opt%Verbose ) THEN
 +          WRITE( 6, '(a,i4,a,i7,a,i7,a,f6.3,a,i2,a,f8.3,a,f8.3,a,f8.3,a,f8.3,a,i4,a,f9.2,a,f9.2,a,f9.2)' ) &
 +               'GC_HYB_CHEM: call', GpuNcalls, ' nGpu=', nGpu,               &
 +               ' nCpu=', nCpu, ' frac=', HybWorkFrac, ' ndev=', nDevUse,     &
@@ -1547,7 +1549,7 @@ index d7eae795f..093342d23 100644
  
  #ifdef MPI_LOAD_BALANCE
      !=====================================================================
-@@ -1709,6 +3171,108 @@ CONTAINS
+@@ -1709,6 +3173,111 @@ CONTAINS
         RETURN
      ENDIF
  
@@ -1645,10 +1647,13 @@ index d7eae795f..093342d23 100644
 +       GpuTapi    = GpuTapi    + gpuTa
 +       GpuTkernel = GpuTkernel + gpuTk
 +       GpuTwall   = GpuTwall   + gpuTw
-+       WRITE( 6, '(a,i3,a,i4,a,i7,a,i7,a,f8.3,a,f8.3,a,i4,a,f9.2)' )        &
-+            'GC_HYB_GCHP: rank', shm_rank, ' call', GpuNcalls,              &
-+            ' nGpu=', nGpu, ' of', NCELL_total, ' t_gpu=', gpuTw,           &
-+            ' kernel=', gpuTk, ' nFail=', nFail, ' cum_gpu=', GpuTwall
++       ! Per-timestep diagnostic line (verbose runs only)
++       IF ( Input_Opt%Verbose ) THEN
++          WRITE( 6, '(a,i3,a,i4,a,i7,a,i7,a,f8.3,a,f8.3,a,i4,a,f9.2)' )     &
++               'GC_HYB_GCHP: rank', shm_rank, ' call', GpuNcalls,           &
++               ' nGpu=', nGpu, ' of', NCELL_total, ' t_gpu=', gpuTw,        &
++               ' kernel=', gpuTk, ' nFail=', nFail, ' cum_gpu=', GpuTwall
++       ENDIF
 +       DEALLOCATE( BatchC0, BatchISTAT8, BatchRSTAT3, BatchIERR, BatchPerm )
 +    ENDIF
 +#endif
@@ -1656,7 +1661,7 @@ index d7eae795f..093342d23 100644
      !$OMP PARALLEL DO                                                        &
      !$OMP DEFAULT( SHARED                                                   )&
      !$OMP PRIVATE( I,        J,        L,       N                           )&
-@@ -1936,6 +3500,18 @@ CONTAINS
+@@ -1936,6 +3505,19 @@ CONTAINS
         RETURN
      ENDIF
  
@@ -1665,7 +1670,8 @@ index d7eae795f..093342d23 100644
 +       CALL SYSTEM_CLOCK( hybC1 )
 +       tRegion   = REAL( hybC1 - hybC0, dp ) / REAL( gpuRate, dp )
 +       HybTsolve = HybTsolve + tRegion
-+       IF ( shm_rank == 0 ) THEN
++       ! Per-timestep diagnostic line (verbose runs only)
++       IF ( shm_rank == 0 .and. Input_Opt%Verbose ) THEN
 +          WRITE( 6, '(a,i7,a,f8.3,a,f9.2)' ) 'GC_HYB_GCHP: node solve ncell=', &
 +               NCELL_total, ' t_loop=', tRegion, ' cum_loop=', HybTsolve
 +       ENDIF
@@ -1675,7 +1681,7 @@ index d7eae795f..093342d23 100644
      ! Loop over the grid to set all persistent 3D arrays from the 1D data
      ! When not using MPI load balancing this is done in the integration
      ! loop instead because that loop is over the 3D spatial grid. For
-@@ -4219,4 +5795,41 @@ CONTAINS
+@@ -4219,4 +5801,41 @@ CONTAINS
     
    END SUBROUTINE Cleanup_FullChem
  !EOC
