@@ -1,0 +1,104 @@
+########## A) MONTHLY-MEAN HISTORY FILES (OutputDir, 11 collections)
+Candidates vs stock; envelope from control (FMA), from control2 (1-ulp start), and from the larger of the two.
+AerosolMass            vars   19  identical    3  hybrid outside: vs ctl   0  vs ctl2   0  vs max   0   | ctl2 outside vs ctl   0
+Aerosols               vars  101  identical   43  hybrid outside: vs ctl   0  vs ctl2   0  vs max   0   | ctl2 outside vs ctl   0
+DryDep                 vars   11  identical    9  hybrid outside: vs ctl   0  vs ctl2   0  vs max   0   | ctl2 outside vs ctl   0
+Emissions              vars  416  identical  402  hybrid outside: vs ctl   0  vs ctl2   0  vs max   0   | ctl2 outside vs ctl   0
+FV3Dynamics            vars    3  identical    3  hybrid outside: vs ctl   0  vs ctl2   0  vs max   0   | ctl2 outside vs ctl   0
+GCHPctmEnvLevCenter    vars    5  identical    5  hybrid outside: vs ctl   0  vs ctl2   0  vs max   0   | ctl2 outside vs ctl   0
+GCHPctmEnvLevEdge      vars    5  identical    5  hybrid outside: vs ctl   0  vs ctl2   0  vs max   0   | ctl2 outside vs ctl   0
+JValues                vars  151  identical    0  hybrid outside: vs ctl   0  vs ctl2   0  vs max   0   | ctl2 outside vs ctl   0
+Metrics                vars    4  identical    3  hybrid outside: vs ctl   0  vs ctl2   0  vs max   0   | ctl2 outside vs ctl   0
+SpeciesConc            vars  315  identical   22  hybrid outside: vs ctl   0  vs ctl2   0  vs max   0   | ctl2 outside vs ctl   0
+StateMet               vars   81  identical   79  hybrid outside: vs ctl   0  vs ctl2   0  vs max   0   | ctl2 outside vs ctl   0
+
+TOTAL vars 1111  identical 574
+  hybrid vs control  : outside 0   ratio median 1.00  p90 1.07  max 1.94
+  hybrid vs control2 : outside 0   ratio median 0.97  p90 1.05  max 1.86
+  hybrid vs max(ctl) : outside 0   ratio median 0.97  p90 1.03  max 1.86
+  control2 vs control: outside 0   ratio median 1.02  p90 1.10  max 1.88  (rounding vs rounding)
+
+species     hybrid %   control %  control2 %   |d| hyb   |d| ctl  |d| ctl2   (monthly mean, global total change vs stock)
+O3         -8.41e-07   -7.42e-06   -1.90e-06  3.63e-07  3.67e-07  3.68e-07
+OH         -2.27e-06    1.07e-06    2.86e-07  3.24e-06  3.21e-06  3.21e-06
+CO         -2.49e-06    3.35e-05    1.29e-05  1.75e-06  1.75e-06  1.77e-06
+NO2        -2.20e-05   -9.89e-05   -1.04e-04  4.50e-06  4.80e-06  4.90e-06
+HNO3       -2.38e-04   -4.86e-04   -8.78e-04  5.92e-05  5.90e-05  6.24e-05
+NIT        -7.64e-04   -2.75e-03   -6.22e-03  1.32e-03  1.31e-03  1.36e-03
+SO4        -6.58e-06   -1.25e-05   -3.58e-06  7.40e-07  7.95e-07  9.34e-07
+CH4         1.59e-07    3.02e-07   -1.06e-07  3.53e-08  3.50e-08  3.66e-08
+MTPO       -9.63e-08   -4.22e-07    1.91e-06  5.14e-08  4.43e-08  8.34e-08
+ISOP        2.16e-05    5.63e-06   -3.56e-05  3.22e-06  4.12e-06  4.30e-06
+HMS        -9.60e-05    1.05e-05   -3.17e-04  7.95e-06  6.37e-06  1.00e-05
+
+########## B) DAILY CHECKPOINTS (end of day, 00 UTC), 2-31 July
+cols: hybrid outside vs ctl | vs ctl2 | vs max(ctl,ctl2) | ctl2 outside vs ctl | ctl outside vs ctl2  ;  then the flagged names
+07-02    0   0   0 |   0   0   hyb>max:    ctl2>ctl:    ctl>ctl2: 
+07-03    0   0   0 |   0   0   hyb>max:    ctl2>ctl:    ctl>ctl2: 
+07-04    0   0   0 |   0   0   hyb>max:    ctl2>ctl:    ctl>ctl2: 
+07-05    0   0   0 |   0   0   hyb>max:    ctl2>ctl:    ctl>ctl2: 
+07-06    0   0   0 |   0   0   hyb>max:    ctl2>ctl:    ctl>ctl2: 
+07-07    0   0   0 |   0   0   hyb>max:    ctl2>ctl:    ctl>ctl2: 
+07-08    0   0   0 |   0   0   hyb>max:    ctl2>ctl:    ctl>ctl2: 
+07-09    0   0   0 |   1   0   hyb>max:    ctl2>ctl: TLFUONE(3.1)   ctl>ctl2: 
+07-10    0   0   0 |   0   0   hyb>max:    ctl2>ctl:    ctl>ctl2: 
+07-11    0   0   0 |   0   0   hyb>max:    ctl2>ctl:    ctl>ctl2: 
+07-12    0   0   0 |   1   0   hyb>max:    ctl2>ctl: BUTN(5.7)   ctl>ctl2: 
+07-13    0   0   0 |   0   1   hyb>max:    ctl2>ctl:    ctl>ctl2: TSOG1(7.2)
+07-14    0   0   0 |   0   1   hyb>max:    ctl2>ctl:    ctl>ctl2: TSOG1(9.7)
+07-15    0   0   0 |   0   7   hyb>max:    ctl2>ctl:    ctl>ctl2: IHN2(3.5) IHOO1(6.5) IHOO4(7.4) ISOP(3.0) LISOPOH(8.1) PSO4AQ(3.4) TSOG1(9.3)
+07-16    0   0   0 |   0   1   hyb>max:    ctl2>ctl:    ctl>ctl2: TSOG1(7.8)
+07-17    0   0   0 |   0   1   hyb>max:    ctl2>ctl:    ctl>ctl2: TSOG1(6.1)
+07-18    0   0   0 |   0   1   hyb>max:    ctl2>ctl:    ctl>ctl2: TSOG1(5.2)
+07-19    0   0   0 |   0   1   hyb>max:    ctl2>ctl:    ctl>ctl2: TSOG1(4.6)
+07-20    0   0   0 |   0   1   hyb>max:    ctl2>ctl:    ctl>ctl2: TSOG1(4.1)
+07-21    0   0   0 |   0   1   hyb>max:    ctl2>ctl:    ctl>ctl2: TSOG1(3.8)
+07-22    0   0   0 |   0   1   hyb>max:    ctl2>ctl:    ctl>ctl2: TSOG1(3.5)
+07-23    0   0   0 |   0   1   hyb>max:    ctl2>ctl:    ctl>ctl2: TSOG1(3.7)
+07-24    0   0   0 |   0   0   hyb>max:    ctl2>ctl:    ctl>ctl2: 
+07-25    0   0   0 |   0   0   hyb>max:    ctl2>ctl:    ctl>ctl2: 
+07-26    0   0   0 |   0   0   hyb>max:    ctl2>ctl:    ctl>ctl2: 
+07-27    0   1   0 |   0   0   hyb>max:    ctl2>ctl:    ctl>ctl2: 
+07-28    8   3   3 |   0   0   hyb>max: ACR(3.4) BUTN(4.1) C4H6(3.2)   ctl2>ctl:    ctl>ctl2: 
+07-29    0   1   0 |   0   1   hyb>max:    ctl2>ctl:    ctl>ctl2: APAN(3.7)
+07-30    0   0   0 |   0   0   hyb>max:    ctl2>ctl:    ctl>ctl2: 
+07-31    0   0   0 |   1   0   hyb>max:    ctl2>ctl: HMS(3.3)   ctl>ctl2: 
+
+flagged variable-days over 30 days x 416 vars: hybrid vs ctl 8, vs ctl2 5, vs max 3;  control2 vs ctl 3;  control vs ctl2 18
+
+########## C) CONCENTRATION: share of the diff in the 10 largest cells / largest single-cell relative diff
+(hybrid-type flags and control2-type flags; plus isoprene chain on 14-16 July regardless of flags)
+date   var        top10 hyb    ctl   ctl2   maxrel hyb       ctl      ctl2
+07-09  TLFUONE         0.16   0.08   0.28     9.19e-03  1.34e-03  4.26e-02
+07-12  BUTN            0.09   0.12   0.32     2.39e-03  2.54e-03  6.26e-02
+07-14  IHN2            0.05   0.05   0.04     1.86e-02  1.23e-02  1.79e-02
+07-14  IHOO1           0.14   0.19   0.19     6.14e-02  4.96e-02  5.17e-02
+07-14  IHOO4           0.19   0.21   0.25     6.57e-02  5.32e-02  6.21e-02
+07-14  ISOP            0.05   0.03   0.05     1.18e-03  1.30e-03  1.31e-03
+07-14  LISOPOH         0.14   0.15   0.13     1.43e-02  1.44e-02  1.44e-02
+07-15  IHN2            0.04   0.63   0.05     1.25e-02  4.24e-02  7.18e-03
+07-15  IHOO1           0.16   0.78   0.17     4.47e-02  1.97e-01  5.05e-02
+07-15  IHOO4           0.20   0.79   0.21     4.79e-02  2.04e-01  5.41e-02
+07-15  ISOP            0.04   0.62   0.03     4.48e-03  1.57e-01  2.05e-03
+07-15  LISOPOH         0.13   0.81   0.13     1.29e-02  1.96e-01  1.31e-02
+07-16  IHN2            0.04   0.06   0.04     1.44e-02  1.41e-02  1.03e-02
+07-16  IHOO1           0.14   0.14   0.20     5.44e-02  5.44e-02  5.43e-02
+07-16  IHOO4           0.16   0.15   0.22     6.50e-02  6.48e-02  6.43e-02
+07-16  ISOP            0.07   0.03   0.02     4.71e-03  9.42e-04  1.03e-03
+07-16  LISOPOH         0.07   0.09   0.12     6.56e-03  7.73e-03  5.00e-03
+07-28  ACR             0.30   0.06   0.08     1.42e-03  6.77e-04  6.44e-04
+07-28  BUTN            0.31   0.09   0.13     2.02e-03  9.72e-04  8.28e-04
+07-28  C4H6            0.81   0.19   0.40     7.21e-04  3.83e-04  3.86e-04
+07-31  HMS             0.42   0.41   0.73     1.19e-02  1.20e-02  4.55e-02
+
+########## D) LOCATION of the 5 largest |diff| cells, isoprene chain, on flagged days (and 15 July)
+07-15 LISOPOH  hybrid  : L64 (50,262) 1.3%; L66 (29,250) 0.1%; L72 (33,110) 0.1%; L64 (59,242) 0.2%; L62 (59,242) 0.2%
+07-15 LISOPOH  control2: L64 (50,262) 1.3%; L66 (50,262) 0.3%; L72 (2,113) 0.0%; L72 (33,262) 0.1%; L66 (33,262) 0.1%
+07-15 LISOPOH  control : L72 (40,254) 7.9%; L71 (40,254) 10.1%; L62 (40,254) 17.2%; L61 (40,254) 19.6%; L70 (40,254) 9.7%
+07-15 IHOO4    hybrid  : L64 (50,262) 1.6%; L71 (73,115) 1.5%; L72 (72,86) 0.9%; L66 (60,264) 1.7%; L72 (74,103) 1.6%
+07-15 IHOO4    control2: L64 (50,262) 1.6%; L71 (73,115) 1.5%; L69 (62,150) 0.2%; L68 (69,199) 0.7%; L66 (60,264) 1.6%
+07-15 IHOO4    control : L61 (40,254) 20.4%; L62 (40,254) 18.0%; L63 (40,254) 14.8%; L71 (40,254) 10.5%; L72 (40,254) 8.3%
+07-15 ISOP     hybrid  : L58 (-15,297) 0.1%; L56 (-15,297) 0.4%; L55 (-15,297) 0.4%; L57 (-15,297) 0.2%; L68 (46,275) 0.1%
+07-15 ISOP     control2: L64 (35,282) 0.0%; L69 (5,297) 0.0%; L68 (5,297) 0.0%; L70 (5,297) 0.0%; L68 (46,275) 0.1%
+07-15 ISOP     control : L72 (40,254) 5.7%; L71 (40,254) 7.5%; L61 (40,254) 14.4%; L62 (40,254) 11.6%; L70 (40,254) 7.4%
+GCHP_MONTH4_RESULTS_DONE

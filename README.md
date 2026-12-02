@@ -81,8 +81,8 @@ diffs and `src/` for the modified files in tree layout.
 |---|---|
 | `GeosCore/fullchem_mod.F90` | +1,450 lines. Runtime switch `GC_BATCH_CHEM`: gather cells in cost order, solve the expensive head on the GPU(s) while the OpenMP threads solve the tail in place, adaptive CPU/GPU split, per-device weighting, failure retry, diagnostics. Stock path untouched (bit-identical). |
 | `KPP/fullchem/gckpp_BatchIntegrator.F90` | **New**, ~725 lines. The Rodas3 integrator (`ros_Integrator`) transcribed so every per-cell quantity is an argument instead of a module global; `!$acc routine seq`; identical arithmetic (bit-exact on CPU vs the original on 20,160 harvested cells). |
-| `KPP/fullchem/gckpp_{Function,Jacobian,LinearAlgebra}.F90` | 23 lines: `!$acc routine seq` on the generated kernels, module scratch array made routine-local (GPU thread-safety), auto-reduce masks constant-folded. Applied by `patch_sources_tree.py`; the KPP generator patch in `kpp-codegen/` emits the same natively. |
-| `KPP/fullchem/CMakeLists.txt` | Adds the batch integrator to the KPP library; optional `KPP_FMA` control build. |
+| `KPP/fullchem/gckpp_Batch{Function,Jacobian,LinearAlgebra}.F90` | **New, generated** by `make_batch_sources.py` (run automatically by `KPP/build_mechanism.sh`) from the stock KPP files, which stay **unmodified**: renamed modules, `!$acc routine seq` on the kernels, module scratch array made routine-local (GPU thread-safety), auto-reduce masks fixed to `.TRUE.`. Only the batch/GPU path uses them, so stock auto-reduce keeps working (Nov 2026 fix; earlier versions patched the stock files in place). |
+| `KPP/fullchem/CMakeLists.txt` | Adds the batch integrator and the three batch copies to the KPP library; optional `KPP_FMA` control build. |
 | `GCClassic/CMakeLists.txt` | Optional `-DGC_GPU_LIB=<libgcchemgpu.so>`; defines `GC_GPU_CHEM` and links the GPU library. Absent = stock build. |
 
 Not changed: the chemical mechanism, rate laws, photolysis, aerosols, transport,

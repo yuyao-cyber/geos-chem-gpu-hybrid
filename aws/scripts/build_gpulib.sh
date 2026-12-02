@@ -6,7 +6,7 @@ if [ -z "${IN_CONTAINER:-}" ]; then exec apptainer exec -B /shared,/var/spool/sl
 G=/shared/gc/gpulib; K=/shared/gc/GCClassic-14.7.1-hybrid/src/GEOS-Chem/KPP/fullchem; B=$G/build_aws
 export PATH=$(ls -d /opt/nvidia/hpc_sdk/Linux_x86_64/*/compilers/bin | head -1):$PATH
 rm -rf $B; mkdir -p $B $G/nvrt; cd $B
-SRC="gckpp_Precision gckpp_Parameters gckpp_JacobianSP gckpp_Function gckpp_Jacobian gckpp_LinearAlgebra gckpp_BatchIntegrator"
+SRC="gckpp_Precision gckpp_Parameters gckpp_JacobianSP gckpp_BatchFunction gckpp_BatchJacobian gckpp_BatchLinearAlgebra gckpp_BatchIntegrator"
 for f in $SRC; do cp $K/$f.F90 .; done; cp $G/src/gc_gpu_batch_api.F90 $G/src/gc_gpu_devinfo.c .
 md5sum *.F90 *.c | tee SOURCES.md5
 FLAGS="-O2 -cpp -r8 -fPIC -tp=haswell -acc -gpu=cc70,cc80,cc90,cuda12.5 -Minfo=accel"

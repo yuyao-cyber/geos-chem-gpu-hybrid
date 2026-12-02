@@ -1,0 +1,189 @@
++ '[' -z '' ']'
++ exec apptainer exec --nv -B /shared,/var/spool/slurmd --env IN_CONTAINER=1 /shared/images/gcdeps-lsf.sif bash /var/spool/slurmd/job00086/slurm_script
++ '[' -z 1 ']'
++ R=/shared/gc/runs/classic_4x5
++ G=/shared/gc/gpulib/v2
++ F=GEOSChem.Restart.20140702_0000z.nc4
++ P=/shared/pyenv/bin/python
++ export PATH=/opt/view/bin:/usr/local/bin:/usr/bin:/bin
++ PATH=/opt/view/bin:/usr/local/bin:/usr/bin:/bin
++ export LD_LIBRARY_PATH=/opt/view/lib:/opt/view/lib64:/shared/gc/gpulib/v2:/shared/gc/gpulib/v2/nvrt:/shared/gc/gpulib/nvrt:/.singularity.d/libs
++ LD_LIBRARY_PATH=/opt/view/lib:/opt/view/lib64:/shared/gc/gpulib/v2:/shared/gc/gpulib/v2/nvrt:/shared/gc/gpulib/nvrt:/.singularity.d/libs
+++ nproc
++ export OMP_NUM_THREADS=32 OMP_STACKSIZE=500m NV_ACC_CUDA_STACKSIZE=160000
++ OMP_NUM_THREADS=32
++ OMP_STACKSIZE=500m
++ NV_ACC_CUDA_STACKSIZE=160000
++ ulimit -s unlimited
+++ hostname
++ echo 'HOST cpu-dy-c7i-8xl-1 threads 32'
+HOST cpu-dy-c7i-8xl-1 threads 32
++ grep -m1 'model name' /proc/cpuinfo
+model name	: Intel(R) Xeon(R) Platinum 8488C
++ '[' 0 = 1 ']'
++ cd /shared/gc/runs/classic_4x5
++ cp -p geoschem_config.yml geoschem_config.yml.ar_backup
++ trap restore EXIT
++ for spec in $CASES
++ IFS=,
++ read lab ar b
++ case $lab in
++ EXE=/shared/gc/runs/classic_4x5/fixed/gcclassic
++ name=fixed_ar0_bunset
++ D=/shared/gc/runs/classic_4x5/artest/fixed_ar0_bunset
++ mkdir -p /shared/gc/runs/classic_4x5/artest/fixed_ar0_bunset
++ restore
++ cp -p /shared/gc/runs/classic_4x5/geoschem_config.yml.ar_backup /shared/gc/runs/classic_4x5/geoschem_config.yml
++ '[' 0 = 1 ']'
++ unset GC_BATCH_CHEM GC_GPU_NDEV GC_GPU_FRAC
++ '[' unset '!=' unset ']'
++ '[' unset = 3 ']'
++ rm -f Restarts/GEOSChem.Restart.20140702_0000z.nc4 Restarts/HEMCO_restart.201407020000.nc 'OutputDir/*.nc4'
+++ md5sum /shared/gc/runs/classic_4x5/fixed/gcclassic
+++ cut -c1-8
+++ grep -A1 autoreduce_solver: geoschem_config.yml
+++ tail -1
+++ xargs
+++ date +%T
++ echo '=== fixed_ar0_bunset EXE=/shared/gc/runs/classic_4x5/fixed/gcclassic md5=4ac7aca5 autoreduce=activate: false GC_BATCH_CHEM=unset 19:37:31'
+=== fixed_ar0_bunset EXE=/shared/gc/runs/classic_4x5/fixed/gcclassic md5=4ac7aca5 autoreduce=activate: false GC_BATCH_CHEM=unset 19:37:31
+++ date +%s
++ T0=1795203451
++ /shared/gc/runs/classic_4x5/fixed/gcclassic
++ rc=0
+++ date +%s
++ T1=1795203924
++ cp -f Restarts/GEOSChem.Restart.20140702_0000z.nc4 gcclassic_timers.json /shared/gc/runs/classic_4x5/artest/fixed_ar0_bunset/
+++ grep -a -m1 -i autoreduc /shared/gc/runs/classic_4x5/artest/fixed_ar0_bunset/GC.log
+++ cut -c1-90
++ echo 'CASE fixed_ar0_bunset rc=0 elapsed=473 s; '
+CASE fixed_ar0_bunset rc=0 elapsed=473 s; 
++ tail -2 /shared/gc/runs/classic_4x5/artest/fixed_ar0_bunset/GC.log
+
+**************   E N D   O F   G E O S -- C H E M   **************
++ grep -a -m2 -i -E 'E R R O R|refus' /shared/gc/runs/classic_4x5/artest/fixed_ar0_bunset/GC.log
++ for spec in $CASES
++ IFS=,
++ read lab ar b
++ case $lab in
++ EXE=/shared/gc/runs/classic_4x5/fixed/gcclassic
++ name=fixed_ar1_bunset
++ D=/shared/gc/runs/classic_4x5/artest/fixed_ar1_bunset
++ mkdir -p /shared/gc/runs/classic_4x5/artest/fixed_ar1_bunset
++ restore
++ cp -p /shared/gc/runs/classic_4x5/geoschem_config.yml.ar_backup /shared/gc/runs/classic_4x5/geoschem_config.yml
++ '[' 1 = 1 ']'
++ sed -i '/autoreduce_solver:/{n;s/activate: false/activate: true/}' geoschem_config.yml
++ unset GC_BATCH_CHEM GC_GPU_NDEV GC_GPU_FRAC
++ '[' unset '!=' unset ']'
++ '[' unset = 3 ']'
++ rm -f Restarts/GEOSChem.Restart.20140702_0000z.nc4 Restarts/HEMCO_restart.201407020000.nc OutputDir/GEOSChem.Metrics.20140701_0000z.nc4 OutputDir/GEOSChem.SpeciesConc.20140701_0000z.nc4
+++ md5sum /shared/gc/runs/classic_4x5/fixed/gcclassic
+++ cut -c1-8
+++ grep -A1 autoreduce_solver: geoschem_config.yml
+++ tail -1
+++ xargs
+++ date +%T
++ echo '=== fixed_ar1_bunset EXE=/shared/gc/runs/classic_4x5/fixed/gcclassic md5=4ac7aca5 autoreduce=activate: true GC_BATCH_CHEM=unset 19:45:26'
+=== fixed_ar1_bunset EXE=/shared/gc/runs/classic_4x5/fixed/gcclassic md5=4ac7aca5 autoreduce=activate: true GC_BATCH_CHEM=unset 19:45:26
+++ date +%s
++ T0=1795203926
++ /shared/gc/runs/classic_4x5/fixed/gcclassic
++ rc=0
+++ date +%s
++ T1=1795204362
++ cp -f Restarts/GEOSChem.Restart.20140702_0000z.nc4 gcclassic_timers.json /shared/gc/runs/classic_4x5/artest/fixed_ar1_bunset/
+++ grep -a -m1 -i autoreduc /shared/gc/runs/classic_4x5/artest/fixed_ar1_bunset/GC.log
+++ cut -c1-90
++ echo 'CASE fixed_ar1_bunset rc=0 elapsed=436 s; '
+CASE fixed_ar1_bunset rc=0 elapsed=436 s; 
++ tail -2 /shared/gc/runs/classic_4x5/artest/fixed_ar1_bunset/GC.log
+
+**************   E N D   O F   G E O S -- C H E M   **************
++ grep -a -m2 -i -E 'E R R O R|refus' /shared/gc/runs/classic_4x5/artest/fixed_ar1_bunset/GC.log
++ for spec in $CASES
++ IFS=,
++ read lab ar b
++ case $lab in
++ EXE=/shared/gc/runs/classic_4x5/fixed/gcclassic
++ name=fixed_ar0_b1
++ D=/shared/gc/runs/classic_4x5/artest/fixed_ar0_b1
++ mkdir -p /shared/gc/runs/classic_4x5/artest/fixed_ar0_b1
++ restore
++ cp -p /shared/gc/runs/classic_4x5/geoschem_config.yml.ar_backup /shared/gc/runs/classic_4x5/geoschem_config.yml
++ '[' 0 = 1 ']'
++ unset GC_BATCH_CHEM GC_GPU_NDEV GC_GPU_FRAC
++ '[' 1 '!=' unset ']'
++ export GC_BATCH_CHEM=1
++ GC_BATCH_CHEM=1
++ '[' 1 = 3 ']'
++ rm -f Restarts/GEOSChem.Restart.20140702_0000z.nc4 Restarts/HEMCO_restart.201407020000.nc OutputDir/GEOSChem.Metrics.20140701_0000z.nc4 OutputDir/GEOSChem.SpeciesConc.20140701_0000z.nc4
+++ md5sum /shared/gc/runs/classic_4x5/fixed/gcclassic
+++ cut -c1-8
+++ grep -A1 autoreduce_solver: geoschem_config.yml
+++ tail -1
+++ xargs
+++ date +%T
++ echo '=== fixed_ar0_b1 EXE=/shared/gc/runs/classic_4x5/fixed/gcclassic md5=4ac7aca5 autoreduce=activate: false GC_BATCH_CHEM=1 19:52:44'
+=== fixed_ar0_b1 EXE=/shared/gc/runs/classic_4x5/fixed/gcclassic md5=4ac7aca5 autoreduce=activate: false GC_BATCH_CHEM=1 19:52:44
+++ date +%s
++ T0=1795204364
++ /shared/gc/runs/classic_4x5/fixed/gcclassic
++ rc=0
+++ date +%s
++ T1=1795204832
++ cp -f Restarts/GEOSChem.Restart.20140702_0000z.nc4 gcclassic_timers.json /shared/gc/runs/classic_4x5/artest/fixed_ar0_b1/
+++ grep -a -m1 -i autoreduc /shared/gc/runs/classic_4x5/artest/fixed_ar0_b1/GC.log
+++ cut -c1-90
++ echo 'CASE fixed_ar0_b1 rc=0 elapsed=468 s; '
+CASE fixed_ar0_b1 rc=0 elapsed=468 s; 
++ tail -2 /shared/gc/runs/classic_4x5/artest/fixed_ar0_b1/GC.log
+
+**************   E N D   O F   G E O S -- C H E M   **************
++ grep -a -m2 -i -E 'E R R O R|refus' /shared/gc/runs/classic_4x5/artest/fixed_ar0_b1/GC.log
++ restore
++ cp -p /shared/gc/runs/classic_4x5/geoschem_config.yml.ar_backup /shared/gc/runs/classic_4x5/geoschem_config.yml
++ echo '########## COMPARISONS'
+########## COMPARISONS
++ for pair in $CMP
++ a=orig_ar0_bunset
++ b=fixed_ar0_bunset
++ echo '--- orig_ar0_bunset  vs  fixed_ar0_bunset'
+--- orig_ar0_bunset  vs  fixed_ar0_bunset
++ head -6
++ grep -E 'Summary|^  (O3|OH|NO2|CO) '
++ /shared/pyenv/bin/python /shared/gc/compare_restarts.py /shared/gc/runs/classic_4x5/artest/orig_ar0_bunset/GEOSChem.Restart.20140702_0000z.nc4 /shared/gc/runs/classic_4x5/artest/fixed_ar0_bunset/GEOSChem.Restart.20140702_0000z.nc4
+Summary: 401 variables bit-identical, 0 with differences
++ for pair in $CMP
++ a=orig_ar1_bunset
++ b=fixed_ar1_bunset
++ echo '--- orig_ar1_bunset  vs  fixed_ar1_bunset'
+--- orig_ar1_bunset  vs  fixed_ar1_bunset
++ head -6
++ grep -E 'Summary|^  (O3|OH|NO2|CO) '
++ /shared/pyenv/bin/python /shared/gc/compare_restarts.py /shared/gc/runs/classic_4x5/artest/orig_ar1_bunset/GEOSChem.Restart.20140702_0000z.nc4 /shared/gc/runs/classic_4x5/artest/fixed_ar1_bunset/GEOSChem.Restart.20140702_0000z.nc4
+Summary: 401 variables bit-identical, 0 with differences
++ for pair in $CMP
++ a=fixed_ar0_bunset
++ b=fixed_ar0_b1
++ echo '--- fixed_ar0_bunset  vs  fixed_ar0_b1'
+--- fixed_ar0_bunset  vs  fixed_ar0_b1
++ head -6
++ grep -E 'Summary|^  (O3|OH|NO2|CO) '
++ /shared/pyenv/bin/python /shared/gc/compare_restarts.py /shared/gc/runs/classic_4x5/artest/fixed_ar0_bunset/GEOSChem.Restart.20140702_0000z.nc4 /shared/gc/runs/classic_4x5/artest/fixed_ar0_b1/GEOSChem.Restart.20140702_0000z.nc4
+Summary: 401 variables bit-identical, 0 with differences
++ for pair in $CMP
++ a=orig_ar0_bunset
++ b=fixed_ar0_b1
++ echo '--- orig_ar0_bunset  vs  fixed_ar0_b1'
+--- orig_ar0_bunset  vs  fixed_ar0_b1
++ head -6
++ grep -E 'Summary|^  (O3|OH|NO2|CO) '
++ /shared/pyenv/bin/python /shared/gc/compare_restarts.py /shared/gc/runs/classic_4x5/artest/orig_ar0_bunset/GEOSChem.Restart.20140702_0000z.nc4 /shared/gc/runs/classic_4x5/artest/fixed_ar0_b1/GEOSChem.Restart.20140702_0000z.nc4
+Summary: 401 variables bit-identical, 0 with differences
++ echo AR_TESTS_DONE
+AR_TESTS_DONE
++ restore
++ cp -p /shared/gc/runs/classic_4x5/geoschem_config.yml.ar_backup /shared/gc/runs/classic_4x5/geoschem_config.yml
+INFO:    Terminating squashfuse_ll after timeout
+INFO:    Timeouts can be caused by a running background process

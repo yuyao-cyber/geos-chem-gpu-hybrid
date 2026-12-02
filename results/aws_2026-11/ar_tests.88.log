@@ -1,0 +1,98 @@
++ '[' -z '' ']'
++ exec apptainer exec --nv -B /shared,/var/spool/slurmd --env IN_CONTAINER=1 /shared/images/gcdeps-lsf.sif bash /var/spool/slurmd/job00088/slurm_script
++ '[' -z 1 ']'
++ R=/shared/gc/runs/classic_4x5
++ G=/shared/gc/gpulib/v2
++ F=GEOSChem.Restart.20140702_0000z.nc4
++ P=/shared/pyenv/bin/python
++ export PATH=/opt/view/bin:/usr/local/bin:/usr/bin:/bin
++ PATH=/opt/view/bin:/usr/local/bin:/usr/bin:/bin
++ export LD_LIBRARY_PATH=/opt/view/lib:/opt/view/lib64:/shared/gc/gpulib/v2:/shared/gc/gpulib/v2/nvrt:/shared/gc/gpulib/nvrt:/.singularity.d/libs
++ LD_LIBRARY_PATH=/opt/view/lib:/opt/view/lib64:/shared/gc/gpulib/v2:/shared/gc/gpulib/v2/nvrt:/shared/gc/gpulib/nvrt:/.singularity.d/libs
+++ nproc
++ export OMP_NUM_THREADS=96 OMP_STACKSIZE=500m NV_ACC_CUDA_STACKSIZE=160000
++ OMP_NUM_THREADS=96
++ OMP_STACKSIZE=500m
++ NV_ACC_CUDA_STACKSIZE=160000
++ ulimit -s unlimited
+++ hostname
++ echo 'HOST v100-dy-p3dn-24xl-1 threads 96'
+HOST v100-dy-p3dn-24xl-1 threads 96
++ grep -m1 'model name' /proc/cpuinfo
+model name	: Intel(R) Xeon(R) Platinum 8175M CPU @ 2.50GHz
++ '[' 0 = 1 ']'
++ cd /shared/gc/runs/classic_4x5
++ cp -p geoschem_config.yml geoschem_config.yml.ar_backup
++ trap restore EXIT
++ for spec in $CASES
++ IFS=,
++ read lab ar b
++ case $lab in
++ EXE=/shared/gc/runs/classic_4x5/fixed/gcclassic
++ name=fixed_ar0_b3
++ D=/shared/gc/runs/classic_4x5/artest/fixed_ar0_b3
++ mkdir -p /shared/gc/runs/classic_4x5/artest/fixed_ar0_b3
++ restore
++ cp -p /shared/gc/runs/classic_4x5/geoschem_config.yml.ar_backup /shared/gc/runs/classic_4x5/geoschem_config.yml
++ '[' 0 = 1 ']'
++ unset GC_BATCH_CHEM GC_GPU_NDEV GC_GPU_FRAC
++ '[' 3 '!=' unset ']'
++ export GC_BATCH_CHEM=3
++ GC_BATCH_CHEM=3
++ '[' 3 = 3 ']'
++ export GC_GPU_NDEV=1 GC_GPU_FRAC=0.5
++ GC_GPU_NDEV=1
++ GC_GPU_FRAC=0.5
++ rm -f Restarts/GEOSChem.Restart.20140702_0000z.nc4 Restarts/HEMCO_restart.201407020000.nc OutputDir/GEOSChem.Metrics.20140701_0000z.nc4 OutputDir/GEOSChem.SpeciesConc.20140701_0000z.nc4
+++ md5sum /shared/gc/runs/classic_4x5/fixed/gcclassic
+++ cut -c1-8
+++ grep -A1 autoreduce_solver: geoschem_config.yml
+++ tail -1
+++ xargs
+++ date +%T
++ echo '=== fixed_ar0_b3 EXE=/shared/gc/runs/classic_4x5/fixed/gcclassic md5=4ac7aca5 autoreduce=activate: false GC_BATCH_CHEM=3 20:16:55'
+=== fixed_ar0_b3 EXE=/shared/gc/runs/classic_4x5/fixed/gcclassic md5=4ac7aca5 autoreduce=activate: false GC_BATCH_CHEM=3 20:16:55
+++ date +%s
++ T0=1795205815
++ /shared/gc/runs/classic_4x5/fixed/gcclassic
++ rc=0
+++ date +%s
++ T1=1795206393
++ cp -f Restarts/GEOSChem.Restart.20140702_0000z.nc4 gcclassic_timers.json /shared/gc/runs/classic_4x5/artest/fixed_ar0_b3/
+++ grep -a -m1 -i autoreduc /shared/gc/runs/classic_4x5/artest/fixed_ar0_b3/GC.log
+++ cut -c1-90
++ echo 'CASE fixed_ar0_b3 rc=0 elapsed=578 s; '
+CASE fixed_ar0_b3 rc=0 elapsed=578 s; 
++ tail -2 /shared/gc/runs/classic_4x5/artest/fixed_ar0_b3/GC.log
+
+**************   E N D   O F   G E O S -- C H E M   **************
++ grep -a -m2 -i -E 'E R R O R|refus' /shared/gc/runs/classic_4x5/artest/fixed_ar0_b3/GC.log
++ restore
++ cp -p /shared/gc/runs/classic_4x5/geoschem_config.yml.ar_backup /shared/gc/runs/classic_4x5/geoschem_config.yml
++ echo '########## COMPARISONS'
+########## COMPARISONS
++ for t in ${ENVELOPE:-}
++ /shared/pyenv/bin/python /shared/scripts/envelope.py /shared/gc/runs/classic_4x5/artest/orig_ar0_bunset/GEOSChem.Restart.20140702_0000z.nc4 /shared/gc/runs/classic_4x5/case_fma_c7i/GEOSChem.Restart.20140702_0000z.nc4 /shared/gc/runs/classic_4x5/artest/fixed_ar0_b3/GEOSChem.Restart.20140702_0000z.nc4 'fixed_ar0_b3 vs unmodified 14.7.1, control = FMA rounding'
+### fixed_ar0_b3 vs unmodified 14.7.1, control = FMA rounding
+variables: 391   IDENT=11  INSIDE=380  SMALL=0  OUTSIDE=0
+test/control gmean ratio: median 0.95  p90 1.07  max 2.92
+variable                ctl_gmean    ctl_p99 test_gmean   test_p99  verdict
+SpeciesRst_OH            2.74e-06   1.78e-03   3.07e-06   1.67e-03  INSIDE
+SpeciesRst_SO4           4.95e-07   1.23e-05   4.71e-07   1.27e-05  INSIDE
+SpeciesRst_SALAAL        9.13e-08   3.22e-05   2.38e-07   3.28e-05  INSIDE
+SpeciesRst_PAN           2.83e-06   4.88e-05   2.73e-06   4.85e-05  INSIDE
+SpeciesRst_O3            1.41e-07   5.22e-06   1.34e-07   4.91e-06  INSIDE
+SpeciesRst_NO2           2.87e-06   7.93e-04   2.36e-06   7.20e-04  INSIDE
+SpeciesRst_NO            1.86e-06   6.07e-03   1.58e-06   5.87e-03  INSIDE
+SpeciesRst_ISOP          9.97e-06   1.41e-03   1.00e-05   1.36e-03  INSIDE
+SpeciesRst_HNO3          8.38e-05   6.22e-03   7.01e-05   6.14e-03  INSIDE
+SpeciesRst_CO            2.33e-07   3.36e-06   1.92e-07   2.98e-06  INSIDE
+SpeciesRst_CH2O          6.90e-06   2.58e-04   6.32e-06   2.38e-04  INSIDE
+SpeciesRst_BCPI          1.54e-15   8.64e-15   1.58e-15   8.72e-15  INSIDE
+largest test gmean: Chem_KPPHvalue=2.5e-02(ctl 2.5e-02), IBr=1.6e-03(ctl 2.1e-03), NIT=8.8e-04(ctl 1.1e-03), SO4s=6.0e-04(ctl 6.1e-04), NH4=3.2e-04(ctl 3.4e-04)
++ echo AR_TESTS_DONE
+AR_TESTS_DONE
++ restore
++ cp -p /shared/gc/runs/classic_4x5/geoschem_config.yml.ar_backup /shared/gc/runs/classic_4x5/geoschem_config.yml
+INFO:    Terminating squashfuse_ll after timeout
+INFO:    Timeouts can be caused by a running background process

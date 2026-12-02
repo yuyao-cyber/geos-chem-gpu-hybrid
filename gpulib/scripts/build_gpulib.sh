@@ -20,8 +20,8 @@ B=$G/build${VARIANT:+_$VARIANT}
 rm -rf $B; mkdir -p $B; cd $B
 
 # --- take the KPP sources FROM THE MODEL TREE (provably the model's mechanism)
-KPPFILES="gckpp_Precision gckpp_Parameters gckpp_JacobianSP gckpp_Function \
-          gckpp_Jacobian gckpp_LinearAlgebra gckpp_BatchIntegrator"
+KPPFILES="gckpp_Precision gckpp_Parameters gckpp_JacobianSP gckpp_BatchFunction \
+          gckpp_BatchJacobian gckpp_BatchLinearAlgebra gckpp_BatchIntegrator"
 for f in $KPPFILES; do cp -f $K/$f.F90 $B/; done
 cp -f $G/src/gc_gpu_batch_api.F90 $B/
 md5sum $B/*.F90 | tee $B/SOURCES.md5

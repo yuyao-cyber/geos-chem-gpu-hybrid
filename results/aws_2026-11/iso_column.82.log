@@ -1,0 +1,79 @@
+EVENT COLUMN: index lat=106 lon=1  -> 40.0N 253.8E (-106.2E)  local solar time at 00 UTC ~ 16.9 h
+
+SPECIES IN THE EVENT COLUMN, sorted by largest control-vs-stock relative change in the column
+species         ctl     ctl2   hybrid   col share of global|d_ctl|  col share of burden  global ratio ctl/ctl2
+NIT        3634.20% 3633.75%   97.63%                        0.003             2.68e-04                    1.0
+Cl2         199.43%   13.04%  411.35%                        0.000             1.66e-05                    0.9
+NH4         112.85%  113.85%   38.52%                        0.002             5.13e-04                    1.0
+NH3          99.10%   99.10%  100.00%                        0.004             8.16e-04                    1.0
+SALACL       88.23%   88.86%    7.19%                        0.000             3.66e-05                    1.1
+ClNO2        86.34%   86.26%   28.27%                        0.000             8.16e-08                    0.9
+HBr          69.11%   69.08%    8.53%                        0.002             2.25e-04                    1.0
+BrCl         64.78%   65.21%   14.57%                        0.000             1.24e-05                    1.0
+HNO3         57.38%   57.46%   24.88%                        0.002             2.82e-04                    1.0
+BrSALA       51.65%   50.73%    5.53%                        0.002             2.70e-04                    1.0
+HNO2         34.01%   34.98%    6.27%                        0.005             4.95e-04                    1.0
+PH2O2        33.44%   32.70%    1.89%                        0.038             7.72e-04                    1.0
+OClO         27.05%   26.31%    0.53%                        0.000             2.17e-06                    1.1
+ClOO         26.99%   27.38%    7.17%                        0.002             3.64e-04                    1.0
+ALK4O2       26.34%   25.77%    6.90%                        0.001             3.78e-05                    1.0
+INO2D        22.26%    0.15%    0.15%                        0.012             6.62e-06                    1.0
+INO2B        22.22%    0.14%    0.14%                        0.010             4.91e-06                    1.0
+LISOPNO3     21.77%    0.11%    0.11%                        0.174             1.10e-04                    1.3
+ETO2         21.38%   20.96%    3.11%                        0.010             6.72e-04                    1.0
+INA          20.81%    0.09%    0.05%                        0.064             1.18e-04                    1.0
+IHOO4        20.36%    0.04%    0.11%                        0.854             3.63e-03                    7.4
+IHOO1        19.68%    0.04%    0.10%                        0.840             1.98e-03                    6.5
+LISOPOH      19.55%    0.21%    0.25%                        0.872             5.14e-03                    8.1
+LCH4         17.59%   17.87%    1.28%                        0.041             6.99e-04                    1.0
+LCO          17.49%   17.71%    1.21%                        0.026             8.25e-04                    1.0
+PH2SO4       17.44%   17.47%    1.17%                        0.037             2.30e-04                    0.8
+NITs         17.36%   18.96%    7.97%                        0.000             5.57e-07                    1.0
+ATO2         17.17%   16.73%    1.51%                        0.029             9.64e-04                    1.0
+LBRO2N       17.16%   17.29%    1.07%                        0.022             6.26e-04                    0.9
+BRO2         16.96%   16.37%    1.42%                        0.014             2.27e-04                    1.0
+ALK4N1       16.87%   16.31%    1.33%                        0.031             9.91e-04                    1.0
+ISOP         15.67%    0.08%    0.12%                        0.658             3.77e-04                    3.0
+HO2          15.55%   15.17%    1.28%                        0.007             6.13e-04                    1.0
+R4N1         15.11%   14.81%    1.32%                        0.002             3.17e-05                    0.9
+MO2          14.55%   14.14%    1.28%                        0.010             3.77e-04                    1.0
+HOI          14.27%   13.96%    1.03%                        0.001             1.28e-04                    1.0
+IBr          13.96%   27.07%   11.26%                        0.000             9.10e-10                    1.0
+B3O2         13.84%   13.20%    1.41%                        0.014             4.69e-04                    1.0
+HOCl         13.33%    1.36%   13.14%                        0.000             2.53e-04                    0.9
+Br2          10.98%   12.42%    6.15%                        0.000             2.11e-06                    1.0
+IDHNBOO      10.41%    0.10%    0.02%                        0.002             1.76e-06                    1.0
+GLYX         10.04%   10.17%    0.39%                        0.029             9.84e-04                    1.0
+PCO           9.07%    9.48%    0.83%                        0.024             1.38e-03                    1.0
+HI            8.65%    9.07%    0.69%                        0.000             1.59e-04                    1.0
+MCO3          8.37%    7.91%    0.79%                        0.012             1.11e-03                    1.0
+... species with >1% column change in control: 142 of 390
+  O3       ctl   0.010%  col share of global |d| 0.001  col share of burden 3.0e-04  global ratio ctl/ctl2 1.0
+  OH       ctl   0.015%  col share of global |d| 0.003  col share of burden 6.2e-04  global ratio ctl/ctl2 0.9
+  NO       ctl   0.741%  col share of global |d| 0.002  col share of burden 5.5e-04  global ratio ctl/ctl2 1.0
+  NO2      ctl   1.160%  col share of global |d| 0.001  col share of burden 1.7e-04  global ratio ctl/ctl2 1.0
+  HO2      ctl  15.548%  col share of global |d| 0.007  col share of burden 6.1e-04  global ratio ctl/ctl2 1.0
+  CO       ctl   0.019%  col share of global |d| 0.001  col share of burden 3.0e-04  global ratio ctl/ctl2 1.0
+  ISOP     ctl  15.669%  col share of global |d| 0.658  col share of burden 3.8e-04  global ratio ctl/ctl2 3.0
+  MVK      ctl   1.372%  col share of global |d| 0.346  col share of burden 6.8e-04  global ratio ctl/ctl2 1.5
+  MACR     ctl   1.869%  col share of global |d| 0.307  col share of burden 4.7e-04  global ratio ctl/ctl2 1.4
+  LISOPOH  ctl  19.553%  col share of global |d| 0.872  col share of burden 5.1e-03  global ratio ctl/ctl2 8.1
+  IHOO1    ctl  19.678%  col share of global |d| 0.840  col share of burden 2.0e-03  global ratio ctl/ctl2 6.5
+  IHOO4    ctl  20.359%  col share of global |d| 0.854  col share of burden 3.6e-03  global ratio ctl/ctl2 7.4
+
+PROFILE (bottom-up layer: 1 = surface).  stock value and control/stock - 1
+ISOP     L1:2.53e-10(-5.7%)  L2:1.79e-10(-7.5%)  L3:1.54e-10(-7.4%)  L4:1.38e-10(-6.2%)  L5:1.28e-10(-4.4%)  L6:1.23e-10(-2.1%)  L7:1.20e-10(+0.5%)  L8:1.17e-10(+3.1%)  L9:1.13e-10(+5.9%)  L10:1.08e-10(+8.7%)  L11:1.00e-10(+11.6%)  L12:8.66e-11(+14.4%)  L13:4.78e-11(+15.7%)  L14:1.23e-11(+1.6%)
+LISOPOH  L1:8.59e-11(-7.9%)  L2:6.53e-11(-10.1%)  L3:5.79e-11(-9.7%)  L4:5.19e-11(-7.8%)  L5:4.82e-11(-4.8%)  L6:4.58e-11(-1.1%)  L7:4.41e-11(+2.8%)  L8:4.27e-11(+6.7%)  L9:4.12e-11(+10.5%)  L10:3.92e-11(+14.1%)  L11:3.62e-11(+17.2%)  L12:3.14e-11(+19.6%)  L13:1.77e-11(+16.6%)  L14:5.64e-12(+0.3%)
+IHOO1    L1:2.11e-12(-8.2%)  L2:1.69e-12(-10.3%)  L3:1.52e-12(-9.8%)  L4:1.38e-12(-7.8%)  L5:1.30e-12(-4.8%)  L6:1.24e-12(-1.1%)  L7:1.20e-12(+2.8%)  L8:1.16e-12(+6.8%)  L9:1.13e-12(+10.7%)  L10:1.08e-12(+14.3%)  L11:1.02e-12(+17.5%)  L12:9.10e-13(+19.7%)  L13:5.65e-13(+16.1%)  L14:2.16e-13(+0.6%)
+OH       L1:1.53e-13(+1.6%)  L2:1.59e-13(+1.6%)  L3:1.64e-13(+1.4%)  L4:1.68e-13(+1.0%)  L5:1.72e-13(+0.6%)  L6:1.76e-13(+0.1%)  L7:1.80e-13(-0.4%)  L8:1.84e-13(-0.9%)  L9:1.87e-13(-1.4%)  L10:1.90e-13(-1.7%)  L11:1.93e-13(-2.0%)  L12:1.94e-13(-2.0%)  L13:1.88e-13(-1.1%)  L14:1.86e-13(-0.1%)
+NO       L1:1.30e-10(+0.0%)  L2:1.02e-10(+0.0%)  L3:8.69e-11(+0.0%)  L4:7.84e-11(-0.0%)  L5:7.30e-11(-0.0%)  L6:6.94e-11(-0.0%)  L7:6.68e-11(-0.0%)  L8:6.48e-11(-0.0%)  L9:6.31e-11(-0.0%)  L10:6.15e-11(-0.0%)  L11:5.97e-11(-0.0%)  L12:5.71e-11(-0.0%)  L13:5.29e-11(-0.0%)  L14:4.25e-11(-0.1%)
+O3       L1:6.25e-08(-0.0%)  L2:6.30e-08(-0.0%)  L3:6.31e-08(-0.0%)  L4:6.32e-08(-0.0%)  L5:6.32e-08(-0.0%)  L6:6.32e-08(-0.0%)  L7:6.32e-08(-0.0%)  L8:6.32e-08(-0.0%)  L9:6.32e-08(-0.0%)  L10:6.32e-08(-0.0%)  L11:6.32e-08(+0.0%)  L12:6.32e-08(+0.0%)  L13:6.34e-08(-0.0%)  L14:6.36e-08(-0.0%)
+07-14 same column, LISOPOH max rel diff control: 0.01%
+07-16 same column, LISOPOH max rel diff control: 0.02%
+NOV RUN 07-15 LISOPOH  Nov hybrid : worst cell bottom-up L1 at 40N -106E, rel 7.9%; same column as event: True
+NOV RUN 07-15 LISOPOH  Nov control: worst cell bottom-up L1 at 33N -250E, rel 0.1%; same column as event: False
+NOV RUN 07-15 IHOO4    Nov hybrid : worst cell bottom-up L12 at 40N -106E, rel 20.4%; same column as event: True
+NOV RUN 07-15 IHOO4    Nov control: worst cell bottom-up L4 at 67N -242E, rel 1.4%; same column as event: False
+NOV RUN 07-15 ISOP     Nov hybrid : worst cell bottom-up L1 at 40N -106E, rel 5.7%; same column as event: True
+NOV RUN 07-15 ISOP     Nov control: worst cell bottom-up L9 at 35N -78E, rel 0.0%; same column as event: False
+ISO_COLUMN_DONE
