@@ -1,0 +1,14 @@
+== SPC_IHOO1 shape (72, 144, 24)
+  gt_fma            sum|d|/sum|s|=1.24e-07  max cell (np.int64(67), np.int64(50), np.int64(10)) rel=1.82e-03  top1 share=0.24 top10 share=0.50  ncells>1%=25
+  gt_hyb            sum|d|/sum|s|=1.21e-06  max cell (np.int64(69), np.int64(28), np.int64(21)) rel=7.74e-03  top1 share=0.53 top10 share=0.90  ncells>1%=23
+  writetest_hybrid  sum|d|/sum|s|=1.21e-06  max cell (np.int64(69), np.int64(28), np.int64(21)) rel=7.74e-03  top1 share=0.53 top10 share=0.90  ncells>1%=23
+== SPC_IHOO4 shape (72, 144, 24)
+  gt_fma            sum|d|/sum|s|=2.07e-07  max cell (np.int64(67), np.int64(50), np.int64(10)) rel=1.84e-03  top1 share=0.27 top10 share=0.51  ncells>1%=30
+  gt_hyb            sum|d|/sum|s|=1.46e-06  max cell (np.int64(68), np.int64(27), np.int64(22)) rel=7.85e-03  top1 share=0.38 top10 share=0.86  ncells>1%=27
+  writetest_hybrid  sum|d|/sum|s|=1.46e-06  max cell (np.int64(68), np.int64(27), np.int64(22)) rel=7.85e-03  top1 share=0.38 top10 share=0.86  ncells>1%=27
+== SPC_ISOP shape (72, 144, 24)
+  gt_fma            sum|d|/sum|s|=4.05e-08  max cell (np.int64(67), np.int64(50), np.int64(10)) rel=9.78e-04  top1 share=0.17 top10 share=0.51  ncells>1%=22
+  gt_hyb            sum|d|/sum|s|=5.14e-08  max cell (np.int64(67), np.int64(50), np.int64(10)) rel=9.78e-04  top1 share=0.13 top10 share=0.33  ncells>1%=16
+  writetest_hybrid  sum|d|/sum|s|=5.14e-08  max cell (np.int64(67), np.int64(50), np.int64(10)) rel=9.78e-04  top1 share=0.13 top10 share=0.33  ncells>1%=16
+gt_hyb vs writetest_hybrid (Nov 17, pre-fix exe/lib): differing vars = 0
+GT_IHOO_DONE

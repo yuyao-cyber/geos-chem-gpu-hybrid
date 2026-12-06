@@ -1,0 +1,12 @@
+gt_unset: cap_restart 20190701 030000  ckpt 793462870  failures 0  per-step lines 0
+gt_b1: cap_restart 20190701 030000  ckpt 793462870  failures 0  per-step lines 0
+gt_fma: cap_restart 20190701 030000  ckpt 793462870  failures 0  per-step lines 0
+### fixed exe, switch unset  vs  pre-fix exe, switch unset (writetest_fix, Nov 17)
+variables compared: 416  bit-identical: 416  differing: 0
+field       gmean_rel        p99
+largest gmean_rel: 
+### fixed exe, GC_BATCH_CHEM=1  vs  fixed exe, unset
+variables compared: 416  bit-identical: 416  differing: 0
+field       gmean_rel        p99
+largest gmean_rel: 
+CPU_CMP_DONE

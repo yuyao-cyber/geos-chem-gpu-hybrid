@@ -1,0 +1,32 @@
+gt_unset: cap_restart 20190701 030000  ckpt 793462870  failures 0  per-step lines 0
+gt_b1: cap_restart 20190701 030000  ckpt 793462870  failures 0  per-step lines 0
+gt_fma: cap_restart 20190701 030000  ckpt 793462870  failures 0  per-step lines 0
+gt_hyb: cap_restart 20190701 030000  ckpt 793462870  failures 0  per-step lines 0
+### fixed exe, switch unset  vs  pre-fix exe, switch unset (writetest_fix, Nov 17)
+variables compared: 416  bit-identical: 416  differing: 0
+field       gmean_rel        p99
+largest gmean_rel: 
+### fixed exe, GC_BATCH_CHEM=1  vs  fixed exe, unset
+variables compared: 416  bit-identical: 416  differing: 0
+field       gmean_rel        p99
+largest gmean_rel: 
+### fixed hybrid (2 V100) vs fixed stock, control = FMA rounding
+variables: 416   IDENT=19  INSIDE=384  SMALL=11  OUTSIDE=2
+test/control gmean ratio: median 0.98  p90 1.69  max 22.50
+variable                ctl_gmean    ctl_p99 test_gmean   test_p99  verdict
+SPC_BCPI                 4.61e-18   0.00e+00   2.08e-18   0.00e+00  INSIDE
+SPC_CH2O                 7.23e-08   1.95e-07   6.14e-08   2.15e-07  INSIDE
+SPC_CO                   2.55e-09   2.04e-09   1.67e-09   1.82e-09  INSIDE
+SPC_HNO3                 7.09e-06   7.08e-06   5.69e-06   5.23e-06  INSIDE
+SPC_IHOO1                1.24e-07   6.69e-06   1.21e-06   5.90e-06  OUTSIDE
+SPC_IHOO4                2.07e-07   8.41e-06   1.46e-06   7.77e-06  OUTSIDE
+SPC_ISOP                 4.05e-08   6.15e-06   5.14e-08   6.16e-06  INSIDE
+SPC_NO                   3.48e-08   2.29e-06   3.44e-08   2.01e-06  INSIDE
+SPC_NO2                  3.13e-08   1.19e-06   3.29e-08   1.18e-06  INSIDE
+SPC_O3                   1.18e-09   9.23e-09   9.03e-10   8.51e-09  INSIDE
+SPC_OH                   7.91e-08   3.85e-06   7.63e-08   3.71e-06  INSIDE
+SPC_PAN                  2.01e-08   4.13e-08   1.83e-08   3.76e-08  INSIDE
+SPC_SALAAL               1.45e-11   1.49e-11   7.61e-12   8.73e-12  INSIDE
+SPC_SO4                  2.42e-09   4.16e-09   2.20e-09   4.19e-09  INSIDE
+largest test gmean: NIT=2.3e-04(ctl 2.8e-04), KPPHvalue=1.5e-04(ctl 2.0e-04), NH4=2.0e-05(ctl 3.0e-05), NH3=1.4e-05(ctl 2.1e-05), HNO2=7.7e-06(ctl 8.9e-06)
+GT_COMPARE_DONE
